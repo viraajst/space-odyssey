@@ -1,0 +1,11 @@
+{
+  "name": "cosmos-odyssey",
+  "version": "1.0.0",
+  "description": "An interactive, aesthetic space website",
+  "scripts": {
+    "dev": "npx serve . -l 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

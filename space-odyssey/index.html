@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSMOS | An Interactive Space Odyssey</title>
+  <meta name="description" content="Embark on an interactive voyage through the cosmos. Explore planets, scan deep space with a virtual telescope, calculate planetary physics, and sign up for Voyager III.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Twinkling Starfield Background -->
+  <canvas id="starfield"></canvas>
+  <div class="nebula-overlay"></div>
+
+  <!-- Main App Wrapper -->
+  <div id="app">
+    
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-satellite-dish"></i></span>
+        <span class="logo-text">COSMOS</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero" class="nav-link active" data-sec="hero"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#explorer" class="nav-link" data-sec="explorer"><i class="fa-solid fa-globe"></i> Explorer</a>
+        <a href="#telescope" class="nav-link" data-sec="telescope"><i class="fa-solid fa-binoculars"></i> Telescope</a>
+        <a href="#calculator" class="nav-link" data-sec="calculator"><i class="fa-solid fa-calculator"></i> Physics</a>
+        <a href="#voyage" class="nav-link" data-sec="voyage"><i class="fa-solid fa-rocket"></i> Voyage</a>
+      </nav>
+      
+      <!-- Audio Controller -->
+      <div class="audio-control" id="audio-panel">
+        <button id="btn-audio-toggle" class="btn-audio" aria-label="Toggle ambient sound" title="Play Space Ambient Synth">
+          <i class="fa-solid fa-volume-xmark"></i>
+          <span class="audio-tooltip">Click for Ambient Audio</span>
+        </button>
+        <div class="volume-slider-wrapper">
+          <i class="fa-solid fa-volume-low"></i>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.3" aria-label="Volume">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="content-container">
+
+      <!-- HERO SECTION -->
+      <section id="hero" class="app-section active-section">
+        <div class="hero-content">
+          <div class="glitch-wrapper">
+            <h1 class="hero-title" data-text="COSMOS">COSMOS</h1>
+          </div>
+          <p class="hero-subtitle">AN INTERACTIVE VOYAGE INTO THE INFINITE VOID</p>
+          <div class="hero-actions">
+            <a href="#explorer" class="btn btn-primary btn-glow" id="cta-explore">
+              <span>Begin Exploration</span>
+              <i class="fa-solid fa-angles-down"></i>
+            </a>
+          </div>
+        </div>
+        <div class="hero-showcase">
+          <div class="nebula-disk-wrapper">
+            <div class="nebula-disk">
+              <img src="assets/images/nebula_hero.png" alt="Nebula Centerpiece" class="nebula-img">
+            </div>
+            <div class="orbiting-dot dot-1"></div>
+            <div class="orbiting-dot dot-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLANETARY EXPLORER SECTION -->
+      <section id="explorer" class="app-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-globe"></i> Solar Explorer</h2>
+          <p class="section-desc">Select a world to query physical characteristics and atmospheric compositions.</p>
+        </div>
+        
+        <div class="explorer-grid">
+          <!-- Planet Navigation Cards -->
+          <div class="planet-menu">
+            <button class="planet-btn active" data-planet="earth" id="btn-planet-earth">
+              <span class="planet-dot" style="background: var(--neon-cyan);"></span>
+              <span class="planet-name">Earth</span>
+            </button>
+            <button class="planet-btn" data-planet="mars" id="btn-planet-mars">
+              <span class="planet-dot" style="background: var(--neon-orange);"></span>
+              <span class="planet-name">Mars</span>
+            </button>
+            <button class="planet-btn" data-planet="jupiter" id="btn-planet-jupiter">
+              <span class="planet-dot" style="background: var(--solar-gold);"></span>
+              <span class="planet-name">Jupiter</span>
+            </button>
+            <button class="planet-btn" data-planet="saturn" id="btn-planet-saturn">
+              <span class="planet-dot" style="background: var(--ring-gold);"></span>
+              <span class="planet-name">Saturn</span>
+            </button>
+          </div>
+
+          <!-- Active Planet Display -->
+          <div class="planet-display glass-card" id="planet-card">
+            <div class="planet-visual">
+              <div class="planet-sphere-wrapper">
+                <img id="planet-image" src="assets/images/earth.png" alt="Earth" class="planet-image-main">
+                <div class="planet-glow"></div>
+              </div>
+            </div>
+            
+            <div class="planet-info">
+              <div class="planet-info-header">
+                <h3 id="planet-title">EARTH</h3>
+                <span class="planet-class-tag" id="planet-class">Terrestrial World</span>
+              </div>
+              <p class="planet-desc" id="planet-desc">
+                Our home planet, Earth, is the only place in the universe known to harbor life. It features a robust water-based biosphere and a nitrogen-oxygen atmosphere shield.
+              </p>
+              
+              <!-- Realtime Readout Stats Grid -->
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="tel-label">GRAVITY</span>
+                  <span class="tel-val" id="tel-gravity">9.81 m/s²</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="tel-label">DISTANCE FROM SUN</span>
+                  <span class="tel-val" id="tel-distance">1.00 AU</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="tel-label">ROTATIONAL PERIOD</span>
+                  <span class="tel-val" id="tel-period">24 Hours</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="tel-label">SURFACE TEMP</span>
+                  <span class="tel-val" id="tel-temp">15°C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIRTUAL TELESCOPE SECTION -->
+      <section id="telescope" class="app-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-binoculars"></i> Deep Space Scanner</h2>
+          <p class="section-desc">Calibrate your optical arrays and pan across coordinates to detect hidden deep space anomalies.</p>
+        </div>
+
+        <div class="telescope-layout">
+          <!-- Viewfinder Frame -->
+          <div class="telescope-viewport-wrapper glass-card">
+            <div class="viewport-header">
+              <div class="indicator-group">
+                <span class="status-led led-green" id="scanning-led"></span>
+                <span class="scan-status-text" id="scanner-status">READY FOR SCANNING</span>
+              </div>
+              <div class="coords-display">
+                RA: <span id="val-ra">12h 49m</span> | DEC: <span id="val-dec">+27° 07'</span>
+              </div>
+            </div>
+            
+            <div class="viewport-inner" id="telescope-area">
+              <!-- Coordinate Grid System -->
+              <div class="viewport-grid"></div>
+              
+              <!-- Panning Target Container (Virtual Sky) -->
+              <div class="star-map" id="star-map">
+                <!-- Discovered Objects are placed at coordinates -->
+                <div class="anomaly-target" style="top: 30%; left: 70%;" data-target="galaxy" id="anomaly-galaxy">
+                  <div class="target-ping"></div>
+                </div>
+                <div class="anomaly-target" style="top: 75%; left: 25%;" data-target="pulsar" id="anomaly-pulsar">
+                  <div class="target-ping pink-ping"></div>
+                </div>
+              </div>
+
+              <!-- Reticle / Crosshair Overlay -->
+              <div class="reticle">
+                <div class="reticle-circle-outer"></div>
+                <div class="reticle-circle-inner"></div>
+                <div class="crosshair ch-x"></div>
+                <div class="crosshair ch-y"></div>
+                <div class="hud-scanning-line"></div>
+              </div>
+              
+              <div class="viewfinder-drag-indicator">
+                <i class="fa-solid fa-hand-pointer"></i> Drag view to search for signals
+              </div>
+            </div>
+          </div>
+
+          <!-- Scanner Telemetry Console -->
+          <div class="telescope-console glass-card">
+            <h4>SCANNER TELEMETRY</h4>
+            
+            <div class="console-signal-bar">
+              <span>SIGNAL RESOLUTION</span>
+              <div class="progress-bar-bg">
+                <div class="progress-fill" id="signal-strength" style="width: 0%;"></div>
+              </div>
+              <span class="strength-num" id="signal-strength-text">0%</span>
+            </div>
+
+            <!-- Target Readout Card -->
+            <div class="target-readout-card" id="telescope-readout">
+              <div class="readout-idle-msg" id="readout-idle">
+                <i class="fa-solid fa-circle-nodes pulse-icon"></i>
+                <p>Align the telescope center reticle with anomalous signatures to decode data.</p>
+              </div>
+              
+              <div class="readout-active-info hidden" id="readout-active">
+                <div class="anomaly-image-holder">
+                  <img id="anomaly-img" src="" alt="Anomaly View">
+                  <div class="image-overlay-scanning"></div>
+                </div>
+                
+                <h3 id="anomaly-title" class="anomaly-heading">TARGET SPECIFICATION</h3>
+                <p id="anomaly-desc">Loading telemetry logs...</p>
+                
+                <ul class="anomaly-specs">
+                  <li><strong>Type:</strong> <span id="spec-type">Unknown</span></li>
+                  <li><strong>Distance:</strong> <span id="spec-dist">Unknown</span></li>
+                  <li><strong>Spectral Class:</strong> <span id="spec-spec">Unknown</span></li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="console-controls">
+              <button class="btn btn-secondary btn-console-action" id="btn-manual-sync" title="Sync signal coordinates">
+                <i class="fa-solid fa-rotate"></i> Recalibrate Viewport
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHYSICS CALCULATOR SECTION -->
+      <section id="calculator" class="app-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Physics Simulator</h2>
+          <p class="section-desc">Translate terrestrial parameters to biological and kinetic values on other planetary spheres.</p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- Input Form Card -->
+          <div class="calc-input-panel glass-card">
+            <h3>PLANETARY METRICS</h3>
+            <div class="form-group">
+              <label for="earth-weight"><i class="fa-solid fa-weight-hanging"></i> Your Weight on Earth (kg)</label>
+              <input type="number" id="earth-weight" min="1" max="500" value="70" placeholder="e.g. 70" required>
+            </div>
+            <div class="form-group">
+              <label for="earth-age"><i class="fa-solid fa-cake-candles"></i> Your Age on Earth (Years)</label>
+              <input type="number" id="earth-age" min="1" max="120" value="25" placeholder="e.g. 25" required>
+            </div>
+            <button class="btn btn-primary btn-glow btn-full" id="btn-calculate">
+              <span>Compute Coordinates</span>
+              <i class="fa-solid fa-calculator"></i>
+            </button>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="calc-results-panel">
+            <div class="result-card glass-card" data-body="mars">
+              <div class="result-header">
+                <h4>MARS</h4>
+                <span class="body-icon orange"><i class="fa-solid fa-circle"></i></span>
+              </div>
+              <div class="result-vals">
+                <div class="res-item">
+                  <span class="res-lbl">Weight</span>
+                  <span class="res-num" id="mars-weight">26.6 kg</span>
+                </div>
+                <div class="res-item">
+                  <span class="res-lbl">Age</span>
+                  <span class="res-num" id="mars-age">13.3 Earth Yrs</span>
+                </div>
+              </div>
+              <p class="res-info">Lower gravity allows you to jump 2.6x higher. Atmospheric pressure is 1% of Earth's.</p>
+            </div>
+
+            <div class="result-card glass-card" data-body="jupiter">
+              <div class="result-header">
+                <h4>JUPITER</h4>
+                <span class="body-icon gold"><i class="fa-solid fa-circle"></i></span>
+              </div>
+              <div class="result-vals">
+                <div class="res-item">
+                  <span class="res-lbl">Weight</span>
+                  <span class="res-num" id="jupiter-weight">177.1 kg</span>
+                </div>
+                <div class="res-item">
+                  <span class="res-lbl">Age</span>
+                  <span class="res-num" id="jupiter-age">2.1 Earth Yrs</span>
+                </div>
+              </div>
+              <p class="res-info">High gravitational pull makes movement nearly impossible. A day lasts only 10 hours.</p>
+            </div>
+
+            <div class="result-card glass-card" data-body="neptune">
+              <div class="result-header">
+                <h4>NEPTUNE</h4>
+                <span class="body-icon blue"><i class="fa-solid fa-circle"></i></span>
+              </div>
+              <div class="result-vals">
+                <div class="res-item">
+                  <span class="res-lbl">Weight</span>
+                  <span class="res-num" id="neptune-weight">79.8 kg</span>
+                </div>
+                <div class="res-item">
+                  <span class="res-lbl">Age</span>
+                  <span class="res-num" id="neptune-age">0.15 Earth Yrs</span>
+                </div>
+              </div>
+              <p class="res-info">Experiencing the fastest winds in the solar system, peaking at 2,100 km/h.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECUPERATION / MISSION Launch -->
+      <section id="voyage" class="app-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fa-solid fa-rocket"></i> Voyager III Registration</h2>
+          <p class="section-desc">Secure your slot on the next exploratory probe launching into the outer reaches.</p>
+        </div>
+
+        <div class="voyage-container" id="voyage-wrapper">
+          <!-- The Form -->
+          <form class="voyage-form glass-card" id="voyage-form" novalidate>
+            <h3>CREW ENLISTMENT LOG</h3>
+            
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="crew-name"><i class="fa-solid fa-user"></i> Full Name</label>
+                <input type="text" id="crew-name" placeholder="e.g. Neil Armstrong" required>
+                <span class="error-msg" id="err-name">Please insert name.</span>
+              </div>
+              <div class="form-group flex-1">
+                <label for="crew-email"><i class="fa-solid fa-envelope"></i> Comm Channel (Email)</label>
+                <input type="email" id="crew-email" placeholder="e.g. voyager@galaxy.net" required>
+                <span class="error-msg" id="err-email">Please insert a valid channel.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label for="crew-specialty"><i class="fa-solid fa-user-astronaut"></i> Specialist Designation</label>
+                <select id="crew-specialty">
+                  <option value="astro-pilot">Spacecraft Pilot / Commander</option>
+                  <option value="xenobiologist">Exoplanetary Xenobiologist</option>
+                  <option value="quantum-tech">Quantum System Engineer</option>
+                  <option value="cosmic-physicist">Astrophysicist / Navigator</option>
+                </select>
+              </div>
+              <div class="form-group flex-1">
+                <label for="crew-dest"><i class="fa-solid fa-map-location-dot"></i> Mission Destination</label>
+                <select id="crew-dest">
+                  <option value="mars-base">Olympus Base, Mars</option>
+                  <option value="europa-ocean">Europa Subsurface Research Station</option>
+                  <option value="titan-outpost">Titan Atmospheric Outpost</option>
+                  <option value="deep-space">Interstellar Void (Voyager III Core)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <input type="checkbox" id="crew-agreement" required>
+              <label for="crew-agreement">I hereby consent to lightspeed displacement side effects and quantum state degradation risks.</label>
+              <span class="error-msg" id="err-agree">You must consent to proceed.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-glow btn-full" id="btn-submit-voyage">
+              <span>Initiate Launch Sequence</span>
+              <i class="fa-solid fa-shuttle-space"></i>
+            </button>
+          </form>
+
+          <!-- Launch Overlay Simulation (Hidden initially) -->
+          <div class="launch-sequence-overlay hidden" id="launch-overlay">
+            <div class="countdown-circle">
+              <span class="countdown-number" id="countdown-num">5</span>
+            </div>
+            <div class="launch-status" id="launch-msg">CALIBRATING DISPLACEMENT THRUSTERS...</div>
+            <div class="thruster-fire"></div>
+          </div>
+          
+          <!-- Launch Success Screen (Hidden initially) -->
+          <div class="launch-success-panel glass-card hidden" id="launch-success">
+            <i class="fa-solid fa-circle-check success-icon"></i>
+            <h2>LAUNCH SUCCESSFUL</h2>
+            <p class="success-subtitle">YOUR SOUL HAS BEEN REGISTERED FOR DEEP SPACE INSERTION</p>
+            <div class="boarding-pass">
+              <div class="pass-detail">
+                <span>PASSENGER</span>
+                <strong id="pass-name">Neil Armstrong</strong>
+              </div>
+              <div class="pass-detail">
+                <span>ASSIGNMENT</span>
+                <strong id="pass-role">Xenobiologist</strong>
+              </div>
+              <div class="pass-detail">
+                <span>DESTINATION</span>
+                <strong id="pass-destination">Titan Outpost</strong>
+              </div>
+              <div class="pass-detail">
+                <span>SECTOR PATH</span>
+                <strong>V-3 // ECL-992</strong>
+              </div>
+            </div>
+            <button class="btn btn-secondary" id="btn-reset-form">Register New Crew Member</button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="cosmos-footer">
+      <div class="footer-quotes">
+        <p class="quote-text">"Somewhere, something incredible is waiting to be known."</p>
+        <span class="quote-author">— Carl Sagan</span>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 COSMOS ODYSSEY ACADEMY. All celestial telemetry licensed.</span>
+        <div class="footer-socials">
+          <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="NASA database"><i class="fa-solid fa-database"></i></a>
+          <a href="#" aria-label="SpaceX tracker"><i class="fa-solid fa-satellite"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
